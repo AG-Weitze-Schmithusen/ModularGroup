@@ -14,10 +14,10 @@ InstallMethod(ModularSubgroup, [IsPerm, IsPerm], function(sp, tp)
     IsDefaultModularSubgroup);
 
   index := Maximum(LargestMovedPoint([sp,tp]), 1);
-  l1 := ListPerm(sp, index);
-  l2 := ListPerm(sp^-1, index);
-  l3 := ListPerm(tp, index);
-  l4 := ListPerm(tp^-1, index);
+  l1 := List([1..index], i -> i^(sp));
+  l2 := List([1..index], i -> i^(sp^-1));
+  l3 := List([1..index], i -> i^(tp));
+  l4 := List([1..index], i -> i^(tp^-1));
   tab := [l1, l2, l3, l4];
   StandardizeTable(tab);
 
@@ -52,10 +52,10 @@ InstallMethod(ModularSubgroupNonStandard, [IsPerm, IsPerm], function(sp, tp)
     IsDefaultModularSubgroup);
 
   index := Maximum(LargestMovedPoint([sp,tp]), 1);
-  l1 := ListPerm(sp, index);
-  l2 := ListPerm(sp^-1, index);
-  l3 := ListPerm(tp, index);
-  l4 := ListPerm(tp^-1, index);
+  l1 := List([1..index], i -> i^(sp));
+  l2 := List([1..index], i -> i^(sp^-1));
+  l3 := List([1..index], i -> i^(tp));
+  l4 := List([1..index], i -> i^(tp^-1));
   tab := [l1, l2, l3, l4];
   tab_old := StructuralCopy(tab);
   StandardizeTable(tab);
@@ -525,7 +525,7 @@ InstallMethod(RightCosetRepresentatives, [IsModularSubgroup], function(G)
   SL2Z := F2 / ParseRelators([S, T], "S^4, (S^3*T)^3, S^2*T*S^-2*T^-1");
 
   index := Index(G);
-  coset_table := [ListPerm(s, index), ListPerm(s^-1, index), ListPerm(t, index), ListPerm(t^-1, index)];
+  coset_table := [List([1..index], i -> i^(s)), List([1..index], i -> i^(s^-1)), List([1..index], i -> i^(t)), List([1..index], i -> i^(t^-1))];
   H := SubgroupOfWholeGroupByCosetTable(FamilyObj(SL2Z), coset_table);
 
   # A slicker way to do this without having to explicitly mention a coset table
@@ -614,7 +614,7 @@ InstallMethod(WordGeneratorsOfGroup, [IsModularSubgroup], function(G)
   SL2Z := F2 / ParseRelators([S,T], "S^4, (S^3*T)^3, S^2*T*S^-2*T^-1");
 
   index := Index(G);
-  coset_table := [ListPerm(s, index), ListPerm(s^-1, index), ListPerm(t, index), ListPerm(t^-1, index)];
+  coset_table := [List([1..index], i -> i^(s)), List([1..index], i -> i^(s^-1)), List([1..index], i -> i^(t)), List([1..index], i -> i^(t^-1))];
   H := SubgroupOfWholeGroupByCosetTable(FamilyObj(SL2Z), coset_table);
 
   return GeneratorsOfGroup(H);
@@ -870,7 +870,7 @@ InstallMethod(QuotientByNormalCore, [IsModularSubgroup], function(G)
   SL2Z := F2 / ParseRelators([S,T], "S^4, (S^3*T)^3, S^2*T*S^-2*T^-1");
 
   index := Index(NC);
-  coset_table := [ListPerm(s, index), ListPerm(s^-1, index), ListPerm(t, index), ListPerm(t^-1, index)];
+  coset_table := [List([1..index], i -> i^(s)), List([1..index], i -> i^(s^-1)), List([1..index], i -> i^(t)), List([1..index], i -> i^(t^-1))];
   H := SubgroupOfWholeGroupByCosetTable(FamilyObj(SL2Z), coset_table);
 
   return FactorGroupNC(SL2Z, H);
