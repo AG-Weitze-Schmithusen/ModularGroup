@@ -209,7 +209,7 @@ end);
 
 InstallMethod(ModularSubgroupSJViaLeftAction, [IsPerm, IsPerm], function(sp, jp)
   local tp;
-  tp := jp^-1*sp^-1;
+  tp := sp^-1*jp^-1;
   return ModularSubgroup(sp^-1, tp^-1);
 end);
 
