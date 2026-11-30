@@ -740,7 +740,7 @@ InstallMethod(MoebiusTransformation, [IsMatrix, IsRat], function(A, r)
   c := A[2][1]; d := A[2][2];
   p := NumeratorRat(r);
   q := DenominatorRat(r);
-  if p = -d and q = c then
+  if c*p + d*q = 0 then
     return infinity;
   fi;
 
