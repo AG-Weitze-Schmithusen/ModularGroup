@@ -325,7 +325,10 @@ gap> IndexModN(G, 2);
 
 
 <ManSection>
+  <Heading>Deficiency</Heading>
   <Oper Name="Deficiency" Label="DeficiencyPSL2Z" Arg="G, N" />
+  <Returns>A natural number.</Returns>
+  <Attr Name="Deficiency" Label="DeficiencyPSL2ZAttr" Arg="G" />
   <Returns>A natural number.</Returns>
   <Description>
     For a projective modular subgroup <A>G</A> and a natural number <A>N</A> this method
@@ -335,8 +338,6 @@ gap> IndexModN(G, 2);
     was introduced in <Cite Key="weitze_schmithuesen_deficiency" />. It is defined
     as the index <M>[\Gamma(N) \colon \Gamma(N) \cap \Gamma]</M> where <M>\Gamma(N)</M>
     is the principal congruence subgroup of level <M>N</M>.
-  </Description>
-</ManSection>
 <Example><![CDATA[
 gap> G := ProjectiveModularSubgroup(
 > (1,2)(3,6)(4,8)(5,9)(7,11)(10,13)(12,15)(14,17)(16,19)(18,21)(20,23)(22,24),
@@ -346,14 +347,8 @@ gap> G := ProjectiveModularSubgroup(
 gap> Deficiency(G, 4);
 4
 ]]></Example>
-
-<ManSection>
-  <Attr Name="Deficiency" Label="DeficiencyPSL2ZAttr" Arg="G" />
-  <Returns>A natural number.</Returns>
-  <Description>
-    Shorthand for <C>Deficiency(G, GeneralizedLevel(G))</C>.
-  </Description>
-</ManSection>
+    If <A>N</A> is omitted, <C>Deficiency(G)</C> is shorthand for
+    <C>Deficiency(G, GeneralizedLevel(G))</C>.
 <Example><![CDATA[
 gap> G := ProjectiveModularSubgroup(
 > (1,2)(3,6)(4,8)(5,9)(7,11)(10,13)(12,15)(14,17)(16,19)(18,21)(20,23)(22,24),
@@ -365,7 +360,8 @@ gap> Deficiency(G);
 gap> Deficiency(G, GeneralizedLevel(G));
 4
 ]]></Example>
-
+  </Description>
+</ManSection>
 
 <ManSection>
   <Oper Name="ConjugateGroup" Label="ConjugateGroupPSL2Z" Arg="G, A" />
