@@ -107,6 +107,10 @@ end);
 InstallMethod(\in, "for a finite-index subgroup of PSL(2,Z)", [IsElementOfFpGroup, IsProjectiveModularSubgroup], 10000, function(w, G)
   return IsElementOf(w, G);
 end);
+# Matrices are not elements of PSL(2,Z). Without this method, GAP would silently return false.
+InstallMethod(\in, "for a matrix and a finite-index subgroup of PSL(2,Z)", [IsMatrix, IsProjectiveModularSubgroup], 10000, function(A, G)
+  Error("<A> is a matrix and not an element of PSL(2,Z), use IsMatrixElementOf(<A>, <G>) to check whether its image lies in <G>");
+end);
 
 InstallMethod(IsElementOf, [IsElementOfFpGroup, IsProjectiveModularSubgroup], function(w, G)
   local F2, w2, p;

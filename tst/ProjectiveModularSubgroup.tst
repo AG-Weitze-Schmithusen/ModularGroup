@@ -244,4 +244,11 @@ gap> ForAll(groups, function(G)
 > if NrMovedPoints(SAction(G)) < Index(G) then return L = fail; fi;
 > return Index(L) = 2 * Index(G) and not SMat^2 in L and Projectivization(L) = G;
 > end);
+gap> TMat^3 in M;
+Error, <A> is a matrix and not an element of PSL(2,Z), use IsMatrixElementOf(<A>, <G>) to check whether its image lies in <G>
+gap> IsMatrixElementOf(TMat^3, M);
+true
+gap> IsMatrixElementOf(TMat, M);
+false
+gap> T^3 in M;
 true
