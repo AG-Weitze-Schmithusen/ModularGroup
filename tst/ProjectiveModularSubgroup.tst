@@ -192,3 +192,29 @@ gap> H := ModularSubgroup(s, t);
 <modular subgroup of index 240>
 gap> Genus(H);
 5
+gap> SMat := [[0, -1], [1, 0]];; TMat := [[1, 1], [0, 1]];; RMat := TMat * SMat * TMat;
+[ [ 1, 0 ], [ 1, 1 ] ]
+gap> M := Projectivization(ModularSubgroup([SMat^2, TMat^3, RMat]));
+<projective modular subgroup of index 4>
+gap> Expected := Projectivization(ModularSubgroup([SMat^2, TMat^3, SMat * TMat^2]));
+<projective modular subgroup of index 4>
+gap> C := ConjugateGroup(M, TMat);; Expected = C;
+true
+gap> F := FreeGroup("S", "T");; G := F / ParseRelators(F, "S^2, (S*T)^3");; S := G.1; T := G.2; R := T * S * T;
+S
+T
+T*S*T
+gap> T in M;
+false
+gap> C = ConjugateGroup(M, TMat^-1);
+false
+gap> Index(C);
+4
+gap> T^3 in C;
+true
+gap> R in C;
+false
+gap> S * T^2 in C;
+true
+gap> ConjugateGroup(M, [[1, 0], [0, 1]]) = M;
+true
