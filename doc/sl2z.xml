@@ -193,7 +193,7 @@ gap> G := ModularSubgroupSJViaRightAction(
 <modular subgroup of index 10>
 ]]></Example>
   </Description>
-  <Oper Name="ModularSubgrouSJViaLeftAction" Arg="s, j" />
+  <Oper Name="ModularSubgroupSJViaLeftAction" Arg="s, j" />
   <Returns>A modular subgroup.</Returns>
   <Description>
     Analogous to <Ref Attr="ModularSubgroupSJViaRightAction"/>, but with left coset actions.
@@ -502,9 +502,11 @@ gap> G := ModularSubgroup((1,2)(3,5)(4,6), (1,3)(2,4)(5,6));
 gap> IndexModN(G, 2);
 6
 ]]></Example>
-
 <ManSection>
+  <Heading>Deficiency</Heading>
   <Oper Name="Deficiency" Label="DeficiencySL2Z" Arg="G, N" />
+  <Returns>A natural number.</Returns>
+  <Attr Name="Deficiency" Label="DeficiencySL2ZAttr" Arg="G" />
   <Returns>A natural number.</Returns>
   <Description>
     For a modular subgroup <A>G</A> and a natural number <A>N</A> this method
@@ -514,8 +516,6 @@ gap> IndexModN(G, 2);
     was introduced in <Cite Key="weitze_schmithuesen_deficiency" />. It is defined
     as the index <M>[\Gamma(N) \colon \Gamma(N) \cap \Gamma]</M> where <M>\Gamma(N)</M>
     is the principal congruence subgroup of level <M>N</M>.
-  </Description>
-</ManSection>
 <Example><![CDATA[
 gap> G := ModularSubgroup([
 > [[1,2],[0,1]],
@@ -527,14 +527,8 @@ gap> Deficiency(G, 2);
 gap> Deficiency(G, 4);
 1
 ]]></Example>
-
-<ManSection>
-  <Attr Name="Deficiency" Label="DeficiencySL2ZAttr" Arg="G" />
-  <Returns>A natural number.</Returns>
-  <Description>
-    Shorthand for <C>Deficiency(G, GeneralizedLevel(G))</C>.
-  </Description>
-</ManSection>
+    If <A>N</A> is omitted, <C>Deficiency(G)</C> is shorthand for
+    <C>Deficiency(G, GeneralizedLevel(G))</C>.
 <Example><![CDATA[
 gap> G := ModularSubgroup([
 > [[1,2],[0,1]],
@@ -546,6 +540,8 @@ gap> Deficiency(G);
 gap> Deficiency(G, GeneralizedLevel(G));
 1
 ]]></Example>
+  </Description>
+</ManSection>
 
 <ManSection>
   <Oper Name="Projectivization" Arg="G" />

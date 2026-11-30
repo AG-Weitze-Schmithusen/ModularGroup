@@ -30,7 +30,7 @@ Nevertheless we list them here.
     <Display>s^2 = (s t)^3 = 1</Display>
 
     Upon creation, the cosets are renamed in a <URL Text="standardized way">https://www.gap-system.org/Manuals/doc/ref/chap47.html#X85B882F782D7AFD0</URL>
-    to make the internal interaction with extisting &GAP; methods easier.
+    to make the internal interaction with existing &GAP; methods easier.
 
 <Example><![CDATA[
 gap> G := ProjectiveModularSubgroupViaRightAction(
