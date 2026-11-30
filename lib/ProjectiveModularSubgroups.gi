@@ -13,10 +13,10 @@ InstallMethod(ProjectiveModularSubgroup, [IsPerm, IsPerm], function(sp, tp)
     IsDefaultProjectiveModularSubgroup);
 
   index := Maximum(LargestMovedPoint([sp,tp]), 1);
-  l1 := ListPerm(sp, index);
-  l2 := ListPerm(sp^-1, index);
-  l3 := ListPerm(tp, index);
-  l4 := ListPerm(tp^-1, index);
+  l1 := List([1..index], i -> i^(sp));
+  l2 := List([1..index], i -> i^(sp^-1));
+  l3 := List([1..index], i -> i^(tp));
+  l4 := List([1..index], i -> i^(tp^-1));
   tab := [l1, l2, l3, l4];
   StandardizeTable(tab);
 
@@ -200,7 +200,7 @@ InstallMethod(RightCosetRepresentatives, [IsProjectiveModularSubgroup], function
   PSL2Z := F2 / ParseRelators([S, T], "S^2, (S*T)^3");
 
   index := Index(G);
-  coset_table := [ListPerm(s, index), ListPerm(s^-1, index), ListPerm(t, index), ListPerm(t^-1, index)];
+  coset_table := [List([1..index], i -> i^(s)), List([1..index], i -> i^(s^-1)), List([1..index], i -> i^(t)), List([1..index], i -> i^(t^-1))];
   H := SubgroupOfWholeGroupByCosetTable(FamilyObj(PSL2Z), coset_table);
 
   # this is a slicker way to do this without having to explicitly mention a coset
@@ -232,7 +232,7 @@ InstallOtherMethod(GeneratorsOfGroup, [IsProjectiveModularSubgroup], function(G)
   # https://www.gap-system.org/Manuals/doc/ref/chap47.html#X857F239583AFE0B7 and
   # https://www.gap-system.org/Manuals/doc/ref/chap47.html#X7F7F31E47D7F6EF8
   index := Index(G);
-  coset_table := [ListPerm(s, index), ListPerm(s^-1, index), ListPerm(t, index), ListPerm(t^-1, index)];
+  coset_table := [List([1..index], i -> i^(s)), List([1..index], i -> i^(s^-1)), List([1..index], i -> i^(t)), List([1..index], i -> i^(t^-1))];
   H := SubgroupOfWholeGroupByCosetTable(FamilyObj(PSL2Z), coset_table);
 
   return GeneratorsOfGroup(H);
@@ -515,7 +515,7 @@ InstallMethod(QuotientByNormalCore, [IsProjectiveModularSubgroup], function(G)
   PSL2Z := F2 / ParseRelators([S,T], "S^2, (S*T)^3");
 
   index := Index(NC);
-  coset_table := [ListPerm(s, index), ListPerm(s^-1, index), ListPerm(t, index), ListPerm(t^-1, index)];
+  coset_table := [List([1..index], i -> i^(s)), List([1..index], i -> i^(s^-1)), List([1..index], i -> i^(t)), List([1..index], i -> i^(t^-1))];
   H := SubgroupOfWholeGroupByCosetTable(FamilyObj(PSL2Z), coset_table);
 
   return FactorGroupNC(PSL2Z, H);
