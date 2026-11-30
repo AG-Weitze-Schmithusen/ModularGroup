@@ -218,3 +218,11 @@ gap> S * T^2 in C;
 true
 gap> ConjugateGroup(M, [[1, 0], [0, 1]]) = M;
 true
+gap> TMat^3 in M;
+Error, <A> is a matrix and not an element of PSL(2,Z), use IsMatrixElementOf(<A>, <G>) to check whether its image lies in <G>
+gap> IsMatrixElementOf(TMat^3, M);
+true
+gap> IsMatrixElementOf(TMat, M);
+false
+gap> T^3 in M;
+true
