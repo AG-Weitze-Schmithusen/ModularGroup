@@ -218,6 +218,33 @@ gap> S * T^2 in C;
 true
 gap> ConjugateGroup(M, [[1, 0], [0, 1]]) = M;
 true
+gap> LiftToSL2ZOdd(ProjectiveModularSubgroup((), ()));
+fail
+gap> LiftToSL2ZOdd(M);
+<modular subgroup of index 8>
+gap> LiftToSL2ZOdd(ProjectiveModularSubgroup((1,2), (1,3)));
+fail
+gap> G := ProjectiveModularSubgroup((1,2), (1,2));
+<projective modular subgroup of index 2>
+gap> L := LiftToSL2ZOdd(G);
+<modular subgroup of index 4>
+gap> SMat^2 in L;
+false
+gap> Projectivization(L) = G;
+true
+gap> F := FreeGroup("S", "T");; PSL2Z := F / ParseRelators(F, "S^2, (S*T)^3");;
+gap> groups := List(LowIndexSubgroupsFpGroup(PSL2Z, TrivialSubgroup(PSL2Z), 8), function(H)
+> local tab;
+> tab := CosetTable(PSL2Z, H);
+> return ProjectiveModularSubgroup(PermList(tab[1]), PermList(tab[3]));
+> end);;
+gap> ForAll(groups, function(G)
+> local L;
+> L := LiftToSL2ZOdd(G);
+> if NrMovedPoints(SAction(G)) < Index(G) then return L = fail; fi;
+> return Index(L) = 2 * Index(G) and not SMat^2 in L and Projectivization(L) = G;
+> end);
+true
 gap> TMat^3 in M;
 Error, <A> is a matrix and not an element of PSL(2,Z), use IsMatrixElementOf(<A>, <G>) to check whether its image lies in <G>
 gap> IsMatrixElementOf(TMat^3, M);
