@@ -209,3 +209,31 @@ gap> JAction(G);
 (1,5,6)(2,3,7)(4,9,10)
 gap> Deficiency(G, 30);
 10
+gap> SMat := [[0, -1], [1, 0]];; TMat := [[1, 1], [0, 1]];; RMat := TMat * SMat * TMat;
+[ [ 1, 0 ], [ 1, 1 ] ]
+gap> M := ModularSubgroup([SMat^2, TMat^3, RMat]);
+<modular subgroup of index 4>
+gap> Expected := ModularSubgroup([SMat^2, TMat^3, SMat * TMat^2]);
+<modular subgroup of index 4>
+gap> C := ConjugateGroup(M, TMat);; Expected = C;
+true
+gap> TMat in M;
+false
+gap> C = ConjugateGroup(M, TMat^-1);
+false
+gap> Index(C);
+4
+gap> C = M^TMat;
+true
+gap> TMat^3 in C;
+true
+gap> RMat in C;
+false
+gap> SMat * TMat^2 in C;
+true
+gap> SMat^2 in C;
+true
+gap> ConjugateGroup(M, [[1, 0], [0, 1]]) = M;
+true
+gap> ConjugateGroup(M, SMat^2) = M;
+true

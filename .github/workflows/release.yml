@@ -1,3 +1,6 @@
+# This workflow is responsible for making releases of this GAP package,
+# and updating its website afterwards. For usage instructions, see
+# <https://github.com/gap-actions/release-pkg/>.
 name: Release
 
 on:
@@ -22,8 +25,10 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: gap-actions/setup-gap@v3
+        with:
+          gap-version: 'devel'
       - uses: gap-actions/build-pkg-docs@v2
         with:
           use-latex: true
@@ -33,3 +38,15 @@ jobs:
           force: ${{ inputs.force }}
       - uses: gap-actions/update-gh-pages@v1
         if: ${{ !inputs.dry-run }}
+
+  close-pending-release-issue:
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: gap-actions/check-pending-release@v1

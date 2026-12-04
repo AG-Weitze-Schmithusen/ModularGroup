@@ -13,10 +13,10 @@ InstallMethod(ProjectiveModularSubgroup, [IsPerm, IsPerm], function(sp, tp)
     IsDefaultProjectiveModularSubgroup);
 
   index := Maximum(LargestMovedPoint([sp,tp]), 1);
-  l1 := ListPerm(sp, index);    l1[1] := l1[1];
-  l2 := ListPerm(sp^-1, index); l2[1] := l2[1];
-  l3 := ListPerm(tp, index);    l3[1] := l3[1];
-  l4 := ListPerm(tp^-1, index); l4[1] := l4[1];
+  l1 := List([1..index], i -> i^(sp));
+  l2 := List([1..index], i -> i^(sp^-1));
+  l3 := List([1..index], i -> i^(tp));
+  l4 := List([1..index], i -> i^(tp^-1));
   tab := [l1, l2, l3, l4];
   StandardizeTable(tab);
 
@@ -107,6 +107,10 @@ end);
 InstallMethod(\in, "for a finite-index subgroup of PSL(2,Z)", [IsElementOfFpGroup, IsProjectiveModularSubgroup], 10000, function(w, G)
   return IsElementOf(w, G);
 end);
+# Matrices are not elements of PSL(2,Z). Without this method, GAP would silently return false.
+InstallMethod(\in, "for a matrix and a finite-index subgroup of PSL(2,Z)", [IsMatrix, IsProjectiveModularSubgroup], 10000, function(A, G)
+  Error("<A> is a matrix and not an element of PSL(2,Z), use IsMatrixElementOf(<A>, <G>) to check whether its image lies in <G>");
+end);
 
 InstallMethod(IsElementOf, [IsElementOfFpGroup, IsProjectiveModularSubgroup], function(w, G)
   local F2, w2, p;
@@ -125,16 +129,10 @@ InstallMethod(IsWordElementOf, [IsString, IsProjectiveModularSubgroup], function
 end);
 
 InstallMethod(IsSubset, "for two finite-index subgroups of PSL(2,Z)", [IsProjectiveModularSubgroup, IsProjectiveModularSubgroup], function(H, G)
-  local gens, g, F2, MatS, MatT;
-  if Index(H) > Index(G) then return false; fi;
-  gens := ShallowCopy(GeneratorsOfGroup(H));
-  F2 := FreeGroup("S", "T");
-  MatS := [[0,-1],[1,0]];
-  MatT := [[1,1], [0,1]];
-  Apply(gens, w -> ObjByExtRep(FamilyObj(F2.1), ExtRepOfObj(w)));
-  Apply(gens, w -> MappedWord(w, [F2.1, F2.2], [MatS, MatT]));
+  local gens, g;
+  gens := GeneratorsOfGroup(G);
   for g in gens do
-    if not g in G then
+    if not g in H then
       return false;
     fi;
   od;
@@ -202,7 +200,7 @@ InstallMethod(RightCosetRepresentatives, [IsProjectiveModularSubgroup], function
   PSL2Z := F2 / ParseRelators([S, T], "S^2, (S*T)^3");
 
   index := Index(G);
-  coset_table := [ListPerm(s, index), ListPerm(s^-1, index), ListPerm(t, index), ListPerm(t^-1, index)];
+  coset_table := [List([1..index], i -> i^(s)), List([1..index], i -> i^(s^-1)), List([1..index], i -> i^(t)), List([1..index], i -> i^(t^-1))];
   H := SubgroupOfWholeGroupByCosetTable(FamilyObj(PSL2Z), coset_table);
 
   # this is a slicker way to do this without having to explicitly mention a coset
@@ -234,7 +232,7 @@ InstallOtherMethod(GeneratorsOfGroup, [IsProjectiveModularSubgroup], function(G)
   # https://www.gap-system.org/Manuals/doc/ref/chap47.html#X857F239583AFE0B7 and
   # https://www.gap-system.org/Manuals/doc/ref/chap47.html#X7F7F31E47D7F6EF8
   index := Index(G);
-  coset_table := [ListPerm(s, index), ListPerm(s^-1, index), ListPerm(t, index), ListPerm(t^-1, index)];
+  coset_table := [List([1..index], i -> i^(s)), List([1..index], i -> i^(s^-1)), List([1..index], i -> i^(t)), List([1..index], i -> i^(t^-1))];
   H := SubgroupOfWholeGroupByCosetTable(FamilyObj(PSL2Z), coset_table);
 
   return GeneratorsOfGroup(H);
@@ -410,7 +408,7 @@ InstallMethod(CosetRepresentativeOfCusp, [IsRat, IsProjectiveModularSubgroup], f
     fi;
   od;
 end);
-InstallOtherMethod(CosetRepresentativeOfCusp, [IsInfinity, IsModularSubgroup], function(c, G)
+InstallOtherMethod(CosetRepresentativeOfCusp, [IsInfinity, IsProjectiveModularSubgroup], function(c, G)
   return One(FreeGroup(["S", "T"]));
 end);
 
@@ -449,7 +447,7 @@ InstallMethod(ConjugateGroup, [IsProjectiveModularSubgroup, IsMatrix], function(
   a := CosetActionOf(A, G);
   s := SAction(G);
   t := TAction(G);
-  return ProjectiveModularSubgroup(a^-1*s*a, a^-1*t*a); # this is A^-1*G*A
+  return ProjectiveModularSubgroup(a*s*a^-1, a*t*a^-1); # this is A^-1*G*A
   # note that if G = (\sigma_S, \sigma_T) then A^-1*G*A = (\sigma_A*\sigma_S*\sigma_A^-1, \sigma_A*\sigma_T*\sigma_A^-1)
   # but GAP multiplies permutations the other way around
 end);
@@ -486,10 +484,10 @@ InstallMethod(QuotientByNormalCore, [IsProjectiveModularSubgroup], function(G)
   F2 := FreeGroup("S", "T");
   S := F2.S;
   T := F2.T;
-  PSL2Z := F2 / ParseRelators([S,T], "S^4, (S*T)^3");
+  PSL2Z := F2 / ParseRelators([S,T], "S^2, (S*T)^3");
 
   index := Index(NC);
-  coset_table := [ListPerm(s, index), ListPerm(s^-1, index), ListPerm(t, index), ListPerm(t^-1, index)];
+  coset_table := [List([1..index], i -> i^(s)), List([1..index], i -> i^(s^-1)), List([1..index], i -> i^(t)), List([1..index], i -> i^(t^-1))];
   H := SubgroupOfWholeGroupByCosetTable(FamilyObj(PSL2Z), coset_table);
 
   return FactorGroupNC(PSL2Z, H);
@@ -502,37 +500,12 @@ InstallMethod(AssociatedCharacterTable, [IsProjectiveModularSubgroup], function(
 end);
 
 InstallMethod(Genus, [IsProjectiveModularSubgroup], function(G)
-  local reps, F2, S, T, t, e, v, glued, i, j, r1, r2, c;
-  reps := ShallowCopy(RightCosetRepresentatives(G));
-  F2 := FreeGroup(["S", "T"]);
-  S := [[0,-1], [1,0]]; T := [[1,1], [0,1]];
-  Apply(reps, w -> ObjByExtRep(FamilyObj(F2.1), ExtRepOfObj(w)));
-  Apply(reps, w -> MappedWord(w, [F2.1, F2.2], [S, T]));
-
-  t := Length(reps);
-  glued := ListWithIdenticalEntries(t, false);
-  c := 0;
-  for i in [1..t] do
-    if glued[i] then continue; fi;
-    r1 := reps[i];
-    for j in [1..t] do
-      if glued[j] then continue; fi;
-      r2 := reps[j];
-      if IsMatrixElementOf(r1*S*r2^-1, G) then
-        glued[j] := true;
-        if i = j then c := c+1; fi;
-        break;
-      fi;
-    od;
-    glued[i] := true;
-  od;
-  t := t+c;
-  e := 3*t/2;
-  v := Length(Cycles(TAction(G), [1..Index(G)])) # number of cusps
-     + Length(Cycles(TAction(G)^-1*SAction(G), [1..Index(G)])) # number of cycles in T^-1*S
-     + Length(Filtered(Cycles(SAction(G), [1..Index(G)]), l -> Length(l) = 1)); # number of singleton cycles of S
-
-  return (2-(v-e+t))/2;
+  local n, e2, e3, c;
+  n := Index(G);
+  e2 := n - NrMovedPoints(SRightAction(G)); # fixed points of s
+  e3 := n - NrMovedPoints(SRightAction(G) * TRightAction(G)); # fixed points of s*t
+  c := Length(Cycles(TRightAction(G), [1..n])); # number of cusps (or cycles of t)
+  return 1 + n/12 - e2/4 - e3/3 - c/2; # Riemann-Hurwitz formula for the covering X(Gamma) -> X(1)
 end);
 
 InstallMethod(PrintObj, "for projective modular subgroups", [IsProjectiveModularSubgroup], function(G)
