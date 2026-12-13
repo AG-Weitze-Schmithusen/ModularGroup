@@ -7,12 +7,16 @@ if fail = LoadPackage("AutoDoc", ">= 2019.04.10") then
 fi;
 
 AutoDoc(rec(
-    gapdoc := rec(main := "manual.xml"),
     scaffold := rec(
         TitlePage := false,
-        MainPage := false,
+        includes := [
+            "intro.xml",
+            "sl2z.xml",
+            "psl2z.xml",
+        ],
+        bib := "manual",
     ),
-    autodoc := true,
+    autodoc := false,
     extract_examples := true,
 ));
 QUIT;
