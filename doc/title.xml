@@ -1,11 +1,3 @@
-<?xml version="1.0" encoding="UTF-8"?>
-
-<!DOCTYPE Book SYSTEM "gapdoc.dtd" [
- <#Include SYSTEM "_entities.xml">
-]>
-
-<Book Name="ModularGroup">
-
 <TitlePage>
   <Title>The <Package>ModularGroup</Package> Package</Title>
   <Subtitle>Finite-index subgroups of <M>{\rm (P)SL}_2(&ZZ;)</M></Subtitle>
@@ -54,17 +46,3 @@
 
 
 </TitlePage>
-
-<TableOfContents/>
-
-<Body>
-  <#Include SYSTEM "intro.xml">
-  <#Include SYSTEM "sl2z.xml">
-  <#Include SYSTEM "psl2z.xml">
-</Body>
-
-<Bibliography Databases="manual"/>
-
-<TheIndex/>
-
-</Book>
