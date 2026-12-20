@@ -287,11 +287,13 @@ gap> LiftToSL2ZEven(G);
 
 <ManSection>
   <Oper Name="LiftToSL2ZOdd" Arg="G" />
-  <Returns>A modular subgroup.</Returns>
+  <Returns>A modular subgroup or <K>fail</K>.</Returns>
   <Description>
     Lifts a given subgroup <A>G</A> of <M>{\rm PSL}_2(&ZZ;)</M> to an odd subgroup of
     <M>{\rm SL}_2(&ZZ;)</M>, i.e. a group that does not contain <M>-1</M> and whose
     projection to <M>{\rm PSL}_2(&ZZ;)</M> is <A>G</A>.
+    Such a lift exists if and only if <A>G</A> contains no element of order 2;
+    otherwise <K>fail</K> is returned. Note that an odd lift is in general not unique.
   </Description>
 </ManSection>
 <Example><![CDATA[
