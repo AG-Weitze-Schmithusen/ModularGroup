@@ -81,7 +81,7 @@ gap> G := ModularSubgroupViaRightAction(
   <Oper Name="ModularSubgroupSTViaRightAction" Arg="s, t" />
   <Returns>A modular subgroup.</Returns>
   <Description>
-    Synonymous for <Ref Attr="ModularSubgroupViaRightAction"/> (see above).
+    Synonym for <Ref Attr="ModularSubgroupViaRightAction"/> (see above).
   </Description>
   <Oper Name="ModularSubgroupSTViaLeftAction" Arg="s, t" />
   <Returns>A modular subgroup.</Returns>
@@ -718,7 +718,7 @@ gap> Genus(G);
 <Heading>Miscellaneous</Heading>
 
 The following functions are mostly helper functions used internally and are only
-documented for sake of completeness.
+documented for the sake of completeness.
 
 <ManSection>
   <Oper Name="DefinesCosetActionST" Arg="s, t" />
