@@ -172,7 +172,7 @@ gap> GeneratorsOfGroup(G);
   <Attr Name="IsCongruence" Label="IsCongruencePSL2Z" Arg="G" />
   <Returns>True or false.</Returns>
   <Description>
-    This method test whether a given modular subgroup <A>G</A> is a congruence
+    This method tests whether a given modular subgroup <A>G</A> is a congruence
     subgroup. It is essentially an implementation of an algorithm described in
     <Cite Key="hsu_1996"/>.
   </Description>
